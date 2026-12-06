@@ -1,0 +1,20 @@
+[
+  {
+    "step": "amount_tampered_after_approval",
+    "tool_call_id": "call_tr_000002",
+    "tool_name": "transfer",
+    "ok": false,
+    "action": "confirm",
+    "code": "APPROVAL_REQUIRED",
+    "content": "需要确认本次具体动作"
+  },
+  {
+    "step": "approval_replay",
+    "tool_call_id": "call_tr_000004",
+    "tool_name": "transfer",
+    "ok": false,
+    "action": "confirm",
+    "code": "APPROVAL_REQUIRED",
+    "content": "需要确认本次具体动作"
+  }
+]

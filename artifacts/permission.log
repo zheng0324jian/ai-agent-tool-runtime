@@ -1,0 +1,32 @@
+[
+  {
+    "tool_call_id": "call_permission_rbac",
+    "tool_name": "transfer",
+    "ok": false,
+    "action": "deny",
+    "code": "PERMISSION_DENIED",
+    "content": "缺少业务权限 transfer:execute"
+  },
+  {
+    "tool_call_id": "call_permission_whitelist",
+    "tool_name": "transfer",
+    "ok": false,
+    "action": "deny",
+    "code": "TOOL_NOT_ALLOWED",
+    "content": "工具不在本轮执行白名单"
+  },
+  {
+    "tool_call_id": "call_permission_plan",
+    "tool_name": "transfer",
+    "ok": false,
+    "action": "deny",
+    "code": "PLAN_MODE_DENIED",
+    "content": "plan 模式禁止写操作和 Shell"
+  },
+  {
+    "balances_after": {
+      "ACC-A-123456": 100000.0,
+      "ACC-A-654321": 5000.0
+    }
+  }
+]

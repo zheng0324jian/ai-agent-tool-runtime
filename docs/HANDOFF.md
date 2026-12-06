@@ -1,7 +1,7 @@
 # 新会话交接说明
 
 > 项目：`ai-agent-tool-runtime`
-> 阶段：第二章作业二 · **M1 基线已完成，准备进入 M2**
+> 阶段：第二章作业二 · **M2–M6 已完成，5 个 transfer 测试通过，待提交**
 > 更新日期：2026-12-06
 > 用途：在全新会话中冷启动；读完本文即可继续，不需要翻之前的聊天记录。
 
@@ -22,7 +22,7 @@
 | 本地目录 | `D:\work\company\myself\git\ai-agent-tool-runtime` |
 | GitHub | <https://github.com/zheng0324jian/ai-agent-tool-runtime> |
 | 当前分支 | `main`（跟踪 `origin/main`） |
-| 当前提交 | `a57d9da chore: 导入第二章作业基线（无答案版与课程测试）` |
+| 当前提交 | `feat: 完成第二章作业二 transfer 工具与治理验收证据`（哈希见 `git log -1`） |
 | Python | 3.11.0 |
 | 虚拟环境 | `.venv` 已创建并安装依赖 |
 | 已安装 | pydantic 2.14.4、pytest 9.2.0 |
@@ -64,34 +64,32 @@ cd D:\work\company\myself\git\ai-agent-tool-runtime
 - [x] 离线 Demo 可运行
 - [x] 基线测试已记录到 `evidence/baseline.txt`
 - [x] 初始两次提交已推送 `main`
+- [x] M2：任务 1–2（`ACCOUNTS`、`TransferArgs`）
+- [x] M3：任务 3（`transfer_precheck`）
+- [x] M4：任务 4（`transfer_handler`）
+- [x] M5：任务 5（注册 `transfer`）
+- [x] M6：任务 6（`_redact` 账号脱敏）
+- [x] 5 个 transfer 测试全部通过（`5 passed`）
+- [x] 治理证据：`artifacts/`（审批、超时、脱敏、审计）
+- [x] 最终 `README.md` 已按提交模板完成
 
 ### 待完成
 
-- [ ] M2：任务 1–2（`ACCOUNTS`、`TransferArgs`）
-- [ ] M3：任务 3（`transfer_precheck`）
-- [ ] M4：任务 4（`transfer_handler`）
-- [ ] M5：任务 5（注册 `transfer`）
-- [ ] M6：任务 6（`_redact` 账号脱敏）
-- [ ] 5 个 transfer 测试全部通过
-- [ ] 证据、最终 README、作业链接提交
+- [ ] 按 `验收清单.md` 完成最终自查
+- [ ] 本地提交并推送 `main`
+- [ ] 把仓库链接提交到作业页
 
-## 4. 基线结果（重要）
+## 4. 测试结果
 
-当前 5 个测试**全部失败**，这是**预期基线**，不是环境问题：
+M1 基线（未实现时）5 个测试**全部失败**，统一为 `TOOL_NOT_FOUND`，这是预期基线，完整输出保留在 `evidence/baseline.txt`。
+
+实现完成后当前结果：
 
 ```text
-5 failed
+5 passed in 2.14s
 ```
 
-失败原因统一是：
-
-```text
-TOOL_NOT_FOUND
-```
-
-因为 `transfer` 还没有注册到 `build_tools()`。`evidence/baseline.txt` 保留了完整输出。
-
-**不要在 M2 之前试图让测试通过**；先把任务 1–5 补完。
+最新输出见 `evidence/transfer-tests.txt` 与 `artifacts/pytest.txt`。
 
 ## 5. 文件地图
 
@@ -180,19 +178,27 @@ test_transfer_timeout_is_reported_as_unknown_and_leaves_balances_untouched
 9. **把 `ACCOUNTS` 改成不可变结构**：测试 fixture 需要按用例还原快照。
 10. **只跑单测不看审计**：作业还要求看到 `CONFIRM` 和脱敏证据。
 
-## 10. 下一步（M2）
+## 10. 下一步（提交）
 
-当前应从这里开始：
+实现与证据已完成，剩余工作是交付：
 
-1. 打开 `tool_governance_demo.py`，搜索 `TODO(任务`。
-2. 完成任务 1：`ACCOUNTS`。
-3. 完成任务 2：`TransferArgs`。
-4. 用一段临时脚本验证：
-   - 合法参数能通过；
-   - 额外字段、非法账号、`amount=0`、`amount=100000.1` 被拒绝。
-5. 不要急着跑 5 个测试；任务 5 注册 `transfer` 之前，测试仍然会是 `TOOL_NOT_FOUND`。
+1. 跑一次完整验收：
 
-完成 M2 后，按 `实现路线.md` 进入 M3。
+   ```powershell
+   .\.venv\Scripts\python.exe -m pytest tests/test_tool_governance.py -v -k "transfer"
+   ```
+
+2. 如需重新生成证据：
+
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\generate_evidence.py
+   ```
+
+3. 按 `验收清单.md` 完成最终自查。
+4. `git add` / `commit` / `push` 到 `main`。
+5. 把仓库链接粘贴到作业页并点击“提交”。
+
+不要再改动 `tests/test_tool_governance.py`、`PermissionEngine.decide`，也不要绕过 `ToolRuntime.invoke`。
 
 ## 11. 本项目不做什么
 

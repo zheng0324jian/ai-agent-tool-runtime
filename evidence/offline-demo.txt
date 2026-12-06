@@ -1,0 +1,7 @@
+﻿{"tool_call_id": "call_01", "tool_name": "get_order", "ok": true, "action": "allow", "code": "OK", "content": {"status": "paid", "refundable": 399.0, "customer_email": "***@***", "access_token": "***"}}
+{"tool_call_id": "call_02", "tool_name": "create_refund", "ok": false, "action": "confirm", "code": "APPROVAL_REQUIRED", "content": "闇€瑕佺‘璁ゆ湰娆″叿浣撳姩浣?}
+{"tool_call_id": "call_03", "tool_name": "create_refund", "ok": true, "action": "allow", "code": "OK", "content": {"refund_id": "ref_9001", "idempotency_key": "call_03", "tenant_id": "tenant_a", "order_id": "ord_1001", "amount": 399.0, "status": "accepted"}}
+{"tool_call_id": "call_04", "tool_name": "create_refund", "ok": false, "action": "deny", "code": "INVALID_ARGUMENT", "content": [{"path": "user_id", "message": "Extra inputs are not permitted"}, {"path": "approved", "message": "Extra inputs are not permitted"}]}
+{"tool_call_id": "call_05", "tool_name": "run_shell", "ok": false, "action": "deny", "code": "DENY_RULE", "content": "鍛戒腑 deny 瑙勫垯"}
+{"tool_call_id": "call_06", "tool_name": "create_refund", "ok": false, "action": "deny", "code": "PLAN_MODE_DENIED", "content": "plan 妯″紡绂佹鍐欐搷浣滃拰 Shell"}
+{"side_effects": {"refund_executions": 1, "shell_executions": 0}, "audit_records": 8}
