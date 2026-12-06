@@ -23,7 +23,7 @@ python -m pytest tests/test_tool_governance.py -v -k "transfer"
 ## 当前状态
 
 - [x] 仓库初始化、MIT License、Python 工程配置
-- [ ] 导入课程“无答案版”与 `test_tool_governance.py`
+- [x] 导入课程“无答案版”与 `test_tool_governance.py`
 - [ ] 完成任务 1–6
 - [ ] 5 个 transfer 测试通过
 - [ ] 证据与 README 完成，提交作业链接
@@ -66,6 +66,12 @@ ai-agent-tool-runtime/
 
 ```text
 docs/chapter2/作业二-为治理框架增加转账工具/
+```
+
+新会话交接说明（冷启动先读）：
+
+```text
+docs/HANDOFF.md
 ```
 
 ## 许可
